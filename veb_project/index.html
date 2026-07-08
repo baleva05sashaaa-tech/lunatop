@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="ЛУНАТОП — интернет-магазин детской мебели" />
+<title>ЛУНАТОП — Мебель для детской комнаты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&display=swap&family=Montserrat+Alternates:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">
+<div class="loading-flower">
+<svg width="290" height="291" viewBox="0 0 290 291" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1212_885)">
+<path d="M49.0529 128.153C49.0529 128.153 1.55256 66.741 54.9295 17.401C112.224 -35.6132 156.296 49.4194 156.296 49.4194C156.296 49.4194 208.205 -9.89351 256.685 29.4735C303.696 67.7906 297.818 150.724 258.643 157.547C243.463 160.172 302.226 201.639 284.596 234.707C253.746 292.969 186.658 238.905 186.658 238.905C186.658 238.905 187.637 294.018 131.322 290.87C84.3111 288.247 76.9658 216.335 76.9658 216.335C76.9658 216.335 18.2022 251.502 2.53189 193.765C-13.1384 135.502 49.0529 128.153 49.0529 128.153Z" fill="#D4E1E5"/>
+</g>
+<defs>
+<clipPath id="clip0_1212_885">
+<rect width="290" height="291" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</div>
+</div>
+<!-- Затемнение фона для бургер-меню (аналогично затемнению у корзины) -->
+<div class="modal-overlay" id="mobileNavOverlay" onclick="closeMobileNav()"></div>
+<!-- Mobile nav overlay (burger menu) -->
+<div class="mobile-nav-overlay" id="mobileNav">
+<button class="mobile-nav-close" onclick="closeMobileNav()">×</button>
+<div class="mobile-nav-links">
+<a href="#" class="mobile-nav-link" onclick="closeMobileNav()">ГЛАВНАЯ</a>
+<a href="#catalog" class="mobile-nav-link" onclick="closeMobileNav()">КАТАЛОГ</a>
+<a href="#custom" class="mobile-nav-link" onclick="closeMobileNav()">ИНДИВИДУАЛЬНЫЙ ЗАКАЗ</a>
+<a href="#gallery" class="mobile-nav-link" onclick="closeMobileNav()">ГАЛЕРЕЯ</a>
+<a href="#materials" class="mobile-nav-link" onclick="closeMobileNav()">МАТЕРИАЛЫ</a>
+<a href="#contacts" class="mobile-nav-link" onclick="closeMobileNav()">КОНТАКТЫ</a>
+</div>
+</div>
+<div class="header-wrap">
+<div class="header-inner">
+<!-- Burger (mobile only) -->
+<button class="burger-btn" onclick="openMobileNav()" aria-label="Меню">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<a href="#" class="logo">
+<img src="c:\Users\User\Desktop\veb_project\logo.png" alt="ЛУНАТОП" />
+</a>
+<nav class="nav">
+<a href="#catalog" class="nav-link">Каталог</a>
+<a href="#custom" class="nav-link">Индивидуальный заказ</a>
+<a href="#gallery" class="nav-link">Галерея</a>
+<a href="#materials" class="nav-link">Материалы</a>
+<a href="#contacts" class="nav-link">Контакты</a>
+</nav>
+<button class="cart-btn" onclick="toggleCartSidebar()">
+<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+<span>Корзина</span>
+<span class="cart-count" id="cartCount">0</span>
+</button>
+</div>
+</div>
+<section class="hero">
+<div class="hero-image">
+<div class="hero-image-wrapper">
+<img src="c:\Users\User\Desktop\veb_project\Group 18.png" alt="Дети на пуфе" />
+</div>
+<div class="hero-star">
+<svg width="194" height="194" viewBox="0 0 194 194" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M64.405 8.98285C65.2649 0.68178 75.3146 -2.97598 81.3092 2.83027L118.356 38.713C120.838 41.1172 124.385 42.0695 127.738 41.2317L179.431 28.3131C187.96 26.1814 194.891 35.303 190.553 42.9497L165.655 86.8287C163.831 90.0439 163.929 94.0032 165.911 97.1239L192.366 138.789C196.934 145.984 190.984 155.231 182.543 154.054L129.049 146.594C125.764 146.136 122.466 147.336 120.244 149.799L84.0602 189.898C78.3504 196.226 67.8488 192.968 66.7235 184.519L60.2073 135.597C59.7192 131.933 57.2495 128.836 53.7853 127.546L6.50807 109.936C-1.73086 106.868 -2.28446 95.4248 5.61976 91.575L53.5228 68.2436C56.6295 66.7305 58.7348 63.7208 59.0908 60.2837L64.405 8.98285Z" fill="#71A0AE"/>
+</svg>
+</div>
+</div>
+<div class="hero-content">
+<h1 class="hero-title">СОЗДАЕМ ВОЛШЕБСТВО<br>В ДЕТСКОЙ КОМНАТЕ</h1>
+<p class="hero-subtitle">Безопасная, качественная и стильная мебель для вашего ребёнка. Более 500 довольных клиентов с 2015 года.</p>
+<div class="hero-buttons">
+<a href="#custom" class="btn btn-primary">Индивидуальный заказ</a>
+<a href="#catalog" class="btn btn-secondary">Смотреть каталог</a>
+</div>
+</div>
+</section>
+<svg class="wave" viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" style="background:var(--cream)">
+<path d="M0,36 C240,72 480,0 720,36 C960,72 1200,0 1440,36 L1440,72 L0,72 Z" fill="#D4E1E5"/>
+</svg>
+<section class="custom-section" id="custom">
+<div class="custom-star">
+<svg width="403" height="389" viewBox="0 0 403 389" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M105.515 14.5728C105.925 1.0212 122.676 -5.07584 131.701 5.04161L191.601 72.1917C195.502 76.5648 201.593 78.2657 207.195 76.5467L294.905 49.6343C308.169 45.5646 319.374 60.1356 312.035 71.9093L264.719 147.816C261.514 152.956 261.716 159.52 265.231 164.453L316.485 236.406C324.423 247.549 314.521 262.632 301.14 259.779L211.067 240.573C205.452 239.376 199.645 241.489 196.113 246.016L139.459 318.626C131.043 329.412 113.762 324.223 112.68 310.585L105.693 222.52C105.214 216.482 101.15 211.324 95.3909 209.446L10.3529 181.713C-2.83724 177.411 -3.61971 159.046 9.15669 153.638L93.6457 117.875C99.0422 115.591 102.614 110.373 102.792 104.516L105.515 14.5728Z" fill="#71A0AE"/>
+</svg>
+</div>
+<h2 class="section-title white">МЕБЕЛЬ ПО ИНДИВИДУАЛЬНЫМ ЭСКИЗАМ</h2>
+<div class="custom-inner">
+<div class="custom-image">
+<img src="c:\Users\User\Desktop\veb_project\Rectangle 67.png" alt="Стеллаж" />
+</div>
+<div class="custom-content">
+<p class="custom-text">Создадим уникальную мебель специально для вашего ребёнка. Учтём все пожелания по размерам, цвету и функциональности.</p>
+<ul class="custom-features">
+<li>Бесплатный выезд дизайнера с образцами материалов</li>
+<li>3D-визуализация проекта до начала производства</li>
+<li>Срок изготовления от 14 дней</li>
+</ul>
+<a href="#form" class="btn btn-secondary">Заказать консультацию</a>
+</div>
+</div>
+</section>
+<svg class="wave" viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" style="background:#D4E1E5">
+<path d="M0,36 C240,0 480,72 720,36 C960,0 1200,72 1440,36 L1440,72 L0,72 Z" fill="#FFF4E2"/>
+</svg>
+<section class="advantages">
+<div class="deco-flower-bg">
+<svg width="584" height="476" viewBox="0 0 684 576" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path opacity="0.6" d="M112.839 14.8477C131.354 7.03194 146.46 6.55898 158.71 10.1678C170.979 13.7821 180.481 21.5202 187.712 30.2853C194.939 39.0494 199.863 48.8021 202.98 56.3757C204.538 60.1601 205.642 63.3955 206.356 65.6825C206.713 66.8254 206.974 67.731 207.144 68.3501C207.229 68.6596 207.29 68.8983 207.331 69.0581C207.352 69.1378 207.368 69.1984 207.378 69.2384C207.384 69.258 207.387 69.2727 207.389 69.2824C207.391 69.2873 207.391 69.2918 207.391 69.2942L207.392 69.2956L207.6 70.147L208.441 69.6903L208.442 69.6894C208.444 69.6884 208.446 69.6864 208.451 69.6841C208.459 69.6799 208.472 69.6738 208.488 69.665C208.522 69.6475 208.571 69.6203 208.636 69.5856C208.769 69.5157 208.968 69.4125 209.23 69.2789C209.752 69.0118 210.526 68.6251 211.525 68.149C213.525 67.1966 216.429 65.887 220.033 64.4622C227.247 61.6117 237.258 58.3061 248.463 56.474C270.517 52.868 297.085 54.9755 316.173 77.3877L317.075 78.4702C335.681 101.323 337.537 130.469 329.447 153.375C325.403 164.824 318.887 174.676 310.786 181.386C302.945 187.881 293.644 191.419 283.641 190.672L282.672 190.584C281.566 190.47 280.613 190.568 279.876 190.96C279.111 191.364 278.69 192.019 278.515 192.793C278.343 193.553 278.395 194.46 278.59 195.465C278.785 196.477 279.135 197.632 279.595 198.898C280.516 201.431 281.903 204.48 283.467 207.865C285.033 211.258 286.778 215.001 288.438 218.946C291.76 226.843 294.703 235.499 295.102 243.678C295.501 251.843 293.363 259.477 286.594 265.421L286.593 265.422C274.521 276.085 262.195 280.01 250.507 279.954C238.792 279.899 227.635 275.846 217.936 270.422C208.241 265 200.047 258.234 194.274 252.815C191.387 250.107 189.11 247.739 187.555 246.049C186.777 245.205 186.18 244.53 185.779 244.067C185.578 243.837 185.427 243.658 185.326 243.539C185.275 243.478 185.236 243.433 185.211 243.402C185.199 243.388 185.189 243.375 185.183 243.368C185.181 243.364 185.178 243.362 185.176 243.361L185.175 243.358L184.319 242.318L183.937 243.558C183.937 243.559 183.935 243.562 183.934 243.564C183.932 243.57 183.931 243.578 183.928 243.588C183.921 243.61 183.91 243.643 183.895 243.687C183.867 243.775 183.822 243.908 183.762 244.08C183.641 244.425 183.456 244.931 183.198 245.572C182.684 246.853 181.885 248.667 180.749 250.79C178.474 255.041 174.854 260.516 169.473 265.44C164.094 270.36 156.963 274.725 147.654 276.78C138.346 278.834 126.806 278.59 112.584 274.217C89.0446 266.983 80.4565 247.333 77.7923 229.281C76.4625 220.273 76.618 211.712 77.108 205.402C77.3529 202.249 77.6812 199.658 77.9477 197.859C78.081 196.96 78.1987 196.259 78.2831 195.783C78.3252 195.545 78.3588 195.363 78.3819 195.241C78.3934 195.18 78.4026 195.135 78.4084 195.104C78.4113 195.089 78.4137 195.078 78.4151 195.071C78.4159 195.067 78.4161 195.065 78.4165 195.064L78.4172 195.061L78.6059 194.131L77.5642 194.358L77.5615 194.357C77.5597 194.358 77.5572 194.359 77.5534 194.36C77.5456 194.362 77.5334 194.364 77.5172 194.367C77.4846 194.374 77.4349 194.385 77.3694 194.398C77.2384 194.424 77.0428 194.465 76.7867 194.514C76.2741 194.612 75.5194 194.749 74.5581 194.905C72.635 195.217 69.8849 195.601 66.586 195.893C59.9817 196.477 51.2039 196.685 42.4591 195.197C33.7142 193.709 25.0505 190.534 18.6059 184.389C12.1719 178.254 7.87593 169.09 8.00273 155.493C8.16763 141.771 12.4064 132.156 18.6115 125.432C24.8216 118.702 33.0526 114.813 41.3043 112.622C49.5589 110.43 57.8073 109.945 64.0021 110.012C67.0965 110.045 69.6723 110.216 71.4726 110.379C72.3726 110.46 73.0793 110.539 73.5585 110.597C73.7978 110.627 73.9807 110.65 74.1029 110.666C74.1637 110.675 74.2093 110.682 74.2395 110.686C74.2546 110.688 74.2662 110.69 74.2733 110.691C74.2769 110.692 74.28 110.692 74.2815 110.692L74.2829 110.692L75.5274 110.879L75.0445 109.852L75.0436 109.851C75.0428 109.849 75.041 109.846 75.0393 109.842C75.0358 109.835 75.0305 109.823 75.0235 109.808C75.0095 109.778 74.9883 109.731 74.9604 109.669C74.9046 109.545 74.8218 109.36 74.717 109.116C74.5072 108.628 74.2072 107.906 73.8495 106.976C73.134 105.115 72.1871 102.419 71.2665 99.0929C69.4247 92.4373 67.6919 83.2679 68.1141 73.1972C68.9574 53.0838 78.388 29.3724 112.839 14.8477Z" stroke="#9FC3C1" stroke-width="16"/>
+</svg>
+</div>
+<h2 class="section-title accent">НАШИ ПРЕИМУЩЕСТВА</h2>
+<div class="advantages-grid">
+<div class="advantage-card">
+<div class="advantage-icon">
+<img src="c:\Users\User\Desktop\veb_project\Heart_4 2.png" alt="описание" width="40" height="40" />
+</div>
+<h3 class="advantage-title">КАЧЕСТВО И ДИЗАЙН</h3>
+<p class="advantage-text">Современный дизайн и европейские стандарты качества</p>
+</div>
+<div class="advantage-card">
+<div class="advantage-icon">
+<img src="c:\Users\User\Desktop\veb_project\Vector star.png" alt="описание" width="40" height="40" />
+</div>
+<h3 class="advantage-title">БЫСТРАЯ ДОСТАВКА</h3>
+<p class="advantage-text">Доставим и соберём в течение 3–5 дней. Быстро и надежно</p>
+</div>
+<div class="advantage-card">
+<div class="advantage-icon">
+<img src="c:\Users\User\Desktop\veb_project\Vector.png" alt="описание" width="40" height="40" />
+</div>
+<h3 class="advantage-title">УДОБНАЯ ОПЛАТА</h3>
+<p class="advantage-text">Наличные, карта или рассрочка на 12 месяцев</p>
+</div>
+</div>
+</section>
+<div class="full-width-image">
+<img src="c:\Users\User\Desktop\veb_project\_.png 1.png" alt="Интерьер детской" />
+</div>
+<section class="catalog" id="catalog">
+<div class="catalog-bg-deco-1">
+<svg width="366" height="333" viewBox="0 0 366 333" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path opacity="0.6" d="M201.358 30.5516C178.808 36.624 164.039 71.4866 154.885 105.117C150.315 121.905 147.163 138.319 145.154 150.538C144.15 156.646 143.432 161.703 142.966 165.23C142.732 166.993 142.561 168.375 142.449 169.313C142.393 169.782 142.352 170.141 142.325 170.382C142.312 170.502 142.3 170.593 142.294 170.653C142.291 170.683 142.287 170.705 142.286 170.72C142.285 170.727 142.285 170.733 142.284 170.736V170.74L142.115 172.305L141.448 171.32L141.443 171.312C141.438 171.305 141.431 171.295 141.422 171.281C141.403 171.254 141.375 171.213 141.336 171.159C141.259 171.05 141.143 170.887 140.987 170.677C140.676 170.257 140.21 169.648 139.596 168.9C138.366 167.404 136.542 165.351 134.176 163.141C129.443 158.722 122.542 153.679 113.883 151.198C96.5839 146.243 72.2063 151.499 44.0066 192.643L44.0048 192.645C17.1299 231.584 9.14121 264.519 8.07013 287.971L8.0703 287.973C7.03159 309.952 17.6595 327.357 29.5827 323.49L343.006 218.914H343.01C352.356 215.882 358.804 200.053 357.919 182.827L357.871 182.006C356.043 154.134 352.649 112.807 346.974 77.3932C344.136 59.6826 340.734 43.5033 336.689 31.2353C332.636 18.9409 327.995 10.7482 322.711 8.68181C315.54 5.91267 306.471 11.8583 296.808 22.6247C287.174 33.3609 277.064 48.7603 267.857 64.5459C258.655 80.3261 250.37 96.4648 244.385 108.662C241.393 114.759 238.977 119.87 237.308 123.455C236.474 125.247 235.828 126.66 235.39 127.622C235.171 128.103 235.004 128.472 234.892 128.72C234.836 128.845 234.794 128.94 234.765 129.003C234.752 129.035 234.74 129.058 234.734 129.074C234.73 129.081 234.728 129.086 234.726 129.09C234.725 129.092 234.724 129.095 234.724 129.095C234.724 129.095 234.722 129.097 234.322 128.464L234.724 129.097L233.81 128.257L233.811 128.255C233.812 128.252 233.812 128.247 233.813 128.241C233.814 128.228 233.816 128.208 233.819 128.182C233.825 128.131 233.834 128.054 233.844 127.952C233.866 127.745 233.898 127.437 233.938 127.035C234.018 126.233 234.13 125.054 234.257 123.557C234.51 120.56 234.822 116.288 235.054 111.201C235.519 101.016 235.664 87.5997 234.397 74.5904C233.13 61.5712 230.46 49.0732 225.348 40.5836C220.254 32.124 212.652 27.5104 201.358 30.5516Z" stroke="#9FC3C1" stroke-width="16"/>
+</svg>
+</div>
+<div class="catalog-bg-deco-2">
+<svg width="420" height="435" viewBox="0 0 420 435" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path opacity="0.6" d="M158.603 345.31C162.172 343.565 166.794 344.046 171.965 346.168C177.113 348.28 182.66 351.959 187.958 356.357C198.576 365.172 208.018 376.712 211.197 383.897C217.561 398.282 210.67 415.949 195.562 423.336C180.453 430.723 163.161 424.88 156.797 410.496C153.568 403.197 150.267 388.625 149.707 374.933C149.427 368.092 149.834 361.529 151.246 356.236C152.663 350.927 155.047 347.048 158.603 345.31Z" stroke="#9FC3C1" stroke-width="16"/>
+</svg>
+</div>
+<h2 class="section-title accent">КАТАЛОГ</h2>
+<div class="catalog-filters">
+<button class="filter-btn active" data-filter="school">Для школьников</button>
+<button class="filter-btn" data-filter="all">Все товары</button>
+<button class="filter-btn" data-filter="beds">Кровати</button>
+<button class="filter-btn" data-filter="storage">Шкафы и стеллажи</button>
+</div>
+<div class="catalog-grid" id="catalogGrid">
+<div class="product-card" data-category="school" data-product-id="1" data-product-name="Письменный стол «Отличник»" data-product-price="18490" data-product-image="c:\Users\User\Desktop\veb_project\Rectangle.png">
+<div class="product-image-wrapper" onclick="handleProductImageClick(this, 0)">
+<div class="product-image-track">
+<img src="c:\Users\User\Desktop\veb_project\Rectangle.png" alt="Стол Отличник" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 43.1.png" alt="Стол Отличник 2" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 43.2.png" alt="Стол Отличник 3" class="product-image" />
+</div>
+<button class="product-carousel-btn prev" onclick="carouselPrev(this, event)">‹</button>
+<button class="product-carousel-btn next" onclick="carouselNext(this, event)">›</button>
+<div class="product-carousel-dots">
+<div class="carousel-dot active"></div>
+<div class="carousel-dot"></div>
+<div class="carousel-dot"></div>
+</div>
+</div>
+<div class="product-info">
+<h3 class="product-name">Письменный стол «Отличник»</h3>
+<p class="product-desc">Эргономичный стол с полками для школьника</p>
+<div class="product-bottom">
+<span class="product-price">18 490 ₽</span>
+<div class="cart-wrapper">
+<button class="cart-btn-product" onclick="toggleProductCart(this)">
+<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+</button>
+<div class="product-counter">
+<button class="counter-btn" onclick="changeCount(this, -1, event)">−</button>
+<span class="counter-value">1</span>
+<button class="counter-btn" onclick="changeCount(this, 1, event)">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="school" data-product-id="2" data-product-name="Комплект «Школьник»" data-product-price="45990" data-product-image="c:\Users\User\Desktop\veb_project\Rectangle2.png">
+<div class="product-image-wrapper" onclick="handleProductImageClick(this, 1)">
+<div class="product-image-track">
+<img src="c:\Users\User\Desktop\veb_project\Rectangle2.png" alt="Комплект Школьник" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 43_1.png" alt="Комплект Школьник 2" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 43_2.png" alt="Комплект Школьник 3" class="product-image" />
+</div>
+<button class="product-carousel-btn prev" onclick="carouselPrev(this, event)">‹</button>
+<button class="product-carousel-btn next" onclick="carouselNext(this, event)">›</button>
+<div class="product-carousel-dots">
+<div class="carousel-dot active"></div>
+<div class="carousel-dot"></div>
+<div class="carousel-dot"></div>
+</div>
+</div>
+<div class="product-info">
+<h3 class="product-name">Комплект «Школьник»</h3>
+<p class="product-desc">Стол + стул + стеллаж для учебной зоны</p>
+<div class="product-bottom">
+<span class="product-price">45 990 ₽</span>
+<div class="cart-wrapper">
+<button class="cart-btn-product" onclick="toggleProductCart(this)">
+<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+</button>
+<div class="product-counter">
+<button class="counter-btn" onclick="changeCount(this, -1, event)">−</button>
+<span class="counter-value">1</span>
+<button class="counter-btn" onclick="changeCount(this, 1, event)">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="school" data-product-id="3" data-product-name="Кресло «Комфорт»" data-product-price="12990" data-product-image="c:\Users\User\Desktop\veb_project\Rectangle3.png">
+<div class="product-image-wrapper" onclick="handleProductImageClick(this, 2)">
+<div class="product-image-track">
+<img src="c:\Users\User\Desktop\veb_project\Rectangle3.png" alt="Кресло Комфорт" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 44.png" alt="Кресло Комфорт 2" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 45.png" alt="Кресло Комфорт 3" class="product-image" />
+</div>
+<button class="product-carousel-btn prev" onclick="carouselPrev(this, event)">‹</button>
+<button class="product-carousel-btn next" onclick="carouselNext(this, event)">›</button>
+<div class="product-carousel-dots">
+<div class="carousel-dot active"></div>
+<div class="carousel-dot"></div>
+<div class="carousel-dot"></div>
+</div>
+</div>
+<div class="product-info">
+<h3 class="product-name">Кресло «Комфорт»</h3>
+<p class="product-desc">Ортопедическое кресло с регулировкой высоты</p>
+<div class="product-bottom">
+<span class="product-price">12 990 ₽</span>
+<div class="cart-wrapper">
+<button class="cart-btn-product" onclick="toggleProductCart(this)">
+<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+</button>
+<div class="product-counter">
+<button class="counter-btn" onclick="changeCount(this, -1, event)">−</button>
+<span class="counter-value">1</span>
+<button class="counter-btn" onclick="changeCount(this, 1, event)">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="storage" data-product-id="4" data-product-name="Шкаф «Командор»" data-product-price="32500" data-product-image="c:\Users\User\Desktop\veb_project\Rectangle4.png">
+<div class="product-image-wrapper" onclick="handleProductImageClick(this, 3)">
+<div class="product-image-track">
+<img src="c:\Users\User\Desktop\veb_project\Rectangle4.png" alt="Шкаф Командор" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 1.png" alt="Шкаф Командор 2" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 2.png" alt="Шкаф Командор 3" class="product-image" />
+</div>
+<button class="product-carousel-btn prev" onclick="carouselPrev(this, event)">‹</button>
+<button class="product-carousel-btn next" onclick="carouselNext(this, event)">›</button>
+<div class="product-carousel-dots">
+<div class="carousel-dot active"></div>
+<div class="carousel-dot"></div>
+<div class="carousel-dot"></div>
+</div>
+</div>
+<div class="product-info">
+<h3 class="product-name">Шкаф «Командор»</h3>
+<p class="product-desc">Вместительный шкаф для одежды и постельного белья</p>
+<div class="product-bottom">
+<span class="product-price">32 500 ₽</span>
+<div class="cart-wrapper">
+<button class="cart-btn-product" onclick="toggleProductCart(this)">
+<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+</button>
+<div class="product-counter">
+<button class="counter-btn" onclick="changeCount(this, -1, event)">−</button>
+<span class="counter-value">1</span>
+<button class="counter-btn" onclick="changeCount(this, 1, event)">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="storage" data-product-id="5" data-product-name="Стеллаж «Академик»" data-product-price="7890" data-product-image="c:\Users\User\Desktop\veb_project\Rectangle5.png">
+<div class="product-image-wrapper" onclick="handleProductImageClick(this, 4)">
+<div class="product-image-track">
+<img src="c:\Users\User\Desktop\veb_project\Rectangle5.png" alt="Стеллаж Академик" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 4.png" alt="Стеллаж Академик 2" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 5.png" alt="Стеллаж Академик 3" class="product-image" />
+</div>
+<button class="product-carousel-btn prev" onclick="carouselPrev(this, event)">‹</button>
+<button class="product-carousel-btn next" onclick="carouselNext(this, event)">›</button>
+<div class="product-carousel-dots">
+<div class="carousel-dot active"></div>
+<div class="carousel-dot"></div>
+<div class="carousel-dot"></div>
+</div>
+</div>
+<div class="product-info">
+<h3 class="product-name">Стеллаж «Академик»</h3>
+<p class="product-desc">Открытая система хранения для книг и учебников</p>
+<div class="product-bottom">
+<span class="product-price">7 890 ₽</span>
+<div class="cart-wrapper">
+<button class="cart-btn-product" onclick="toggleProductCart(this)">
+<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+</button>
+<div class="product-counter">
+<button class="counter-btn" onclick="changeCount(this, -1, event)">−</button>
+<span class="counter-value">1</span>
+<button class="counter-btn" onclick="changeCount(this, 1, event)">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="product-card" data-category="beds" data-product-id="6" data-product-name="Кровать «Здоровый сон»" data-product-price="25990" data-product-image="c:\Users\User\Desktop\veb_project\Rectangle6.png">
+<div class="product-image-wrapper" onclick="handleProductImageClick(this, 5)">
+<div class="product-image-track">
+<img src="c:\Users\User\Desktop\veb_project\Rectangle6.png" alt="Кровать Здоровый сон" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 7.png" alt="Кровать Здоровый сон 2" class="product-image" />
+<img src="c:\Users\User\Desktop\veb_project\image 8.png" alt="Кровать Здоровый сон 3" class="product-image" />
+</div>
+<button class="product-carousel-btn prev" onclick="carouselPrev(this, event)">‹</button>
+<button class="product-carousel-btn next" onclick="carouselNext(this, event)">›</button>
+<div class="product-carousel-dots">
+<div class="carousel-dot active"></div>
+<div class="carousel-dot"></div>
+<div class="carousel-dot"></div>
+</div>
+</div>
+<div class="product-info">
+<h3 class="product-name">Кровать «Здоровый сон»</h3>
+<p class="product-desc">Ортопедическая кровать с подъёмным механизмом</p>
+<div class="product-bottom">
+<span class="product-price">25 990 ₽</span>
+<div class="cart-wrapper">
+<button class="cart-btn-product" onclick="toggleProductCart(this)">
+<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+</button>
+<div class="product-counter">
+<button class="counter-btn" onclick="changeCount(this, -1, event)">−</button>
+<span class="counter-value">1</span>
+<button class="counter-btn" onclick="changeCount(this, 1, event)">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="gallery" id="gallery">
+<div class="gallery-bg-flower">
+<svg width="401" height="377" viewBox="0 0 401 377" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path opacity="0.2" d="M131.813 17.0865C153.679 6.71544 171.519 6.08785 185.986 10.8766C200.475 15.6725 211.697 25.9406 220.236 37.5713C228.772 49.2007 234.587 62.1419 238.268 72.1916C240.107 77.2133 241.412 81.5065 242.255 84.5413C242.676 86.0578 242.984 87.2595 243.185 88.081C243.286 88.4917 243.358 88.8084 243.406 89.0204C243.431 89.1262 243.45 89.2067 243.462 89.2598C243.469 89.2857 243.472 89.3052 243.475 89.3181C243.477 89.3246 243.477 89.3306 243.477 89.3337L243.479 89.3357L243.724 90.4654L244.717 89.8593L244.719 89.8582C244.72 89.8569 244.724 89.8541 244.728 89.8512C244.738 89.8455 244.753 89.8375 244.773 89.8258C244.812 89.8025 244.87 89.7665 244.948 89.7204C245.104 89.6276 245.339 89.4907 245.649 89.3135C246.265 88.959 247.179 88.4459 248.36 87.8141C250.721 86.5503 254.15 84.8126 258.407 82.922C266.927 79.1395 278.75 74.7532 291.982 72.3221C318.028 67.5371 349.404 70.3337 371.947 100.073L373.012 101.51C394.985 131.834 397.177 170.509 387.624 200.904C382.848 216.096 375.152 229.169 365.585 238.073C356.325 246.691 345.34 251.386 333.527 250.394L332.382 250.279C331.076 250.127 329.951 250.258 329.08 250.777C328.178 251.313 327.68 252.182 327.473 253.21C327.27 254.218 327.331 255.421 327.562 256.755C327.792 258.098 328.206 259.63 328.749 261.311C329.836 264.672 331.475 268.717 333.321 273.209C335.17 277.712 337.232 282.678 339.192 287.913C343.115 298.392 346.591 309.878 347.062 320.731C347.533 331.565 345.009 341.695 337.015 349.583L337.013 349.584C322.756 363.733 308.199 368.94 294.397 368.867C280.561 368.794 267.385 363.415 255.931 356.218C244.481 349.024 234.804 340.045 227.986 332.854C224.577 329.262 221.888 326.119 220.052 323.877C219.133 322.757 218.428 321.861 217.953 321.247C217.716 320.941 217.538 320.704 217.418 320.546C217.359 320.466 217.313 320.406 217.283 320.365C217.268 320.345 217.257 320.329 217.25 320.319C217.247 320.314 217.244 320.311 217.242 320.31L217.24 320.306L216.229 318.925L215.778 320.572C215.778 320.572 215.776 320.577 215.775 320.58C215.773 320.588 215.771 320.598 215.768 320.611C215.76 320.64 215.747 320.684 215.729 320.743C215.696 320.86 215.643 321.036 215.572 321.264C215.429 321.721 215.21 322.394 214.905 323.244C214.299 324.944 213.355 327.35 212.013 330.168C209.327 335.808 205.052 343.074 198.696 349.607C192.344 356.137 183.922 361.929 172.929 364.655C161.937 367.38 148.308 367.056 131.512 361.255C103.712 351.655 93.5698 325.58 90.4235 301.627C88.853 289.674 89.0366 278.314 89.6153 269.941C89.9045 265.756 90.2922 262.319 90.6069 259.932C90.7644 258.738 90.9034 257.808 91.003 257.176C91.0527 256.861 91.0924 256.62 91.1198 256.458C91.1333 256.377 91.1441 256.317 91.151 256.276C91.1545 256.256 91.1573 256.242 91.159 256.232C91.1599 256.227 91.1606 256.222 91.1606 256.222L91.1614 256.219L91.3842 254.985L90.154 255.286L90.1509 255.284C90.1488 255.286 90.1458 255.288 90.1413 255.289C90.1321 255.291 90.1176 255.294 90.0985 255.297C90.06 255.307 90.0014 255.322 89.924 255.34C89.7693 255.374 89.5383 255.428 89.2359 255.493C88.6305 255.623 87.7392 255.805 86.6038 256.012C84.3328 256.426 81.085 256.935 77.1889 257.323C69.3895 258.098 59.023 258.373 48.6956 256.4C38.368 254.425 28.1364 250.212 20.5253 242.057C12.927 233.917 7.85348 221.756 8.00323 203.714C8.19797 185.506 13.2038 172.748 20.5319 163.825C27.8659 154.895 37.5867 149.735 47.3318 146.827C57.0803 143.918 66.8215 143.275 74.1374 143.363C77.7919 143.408 80.8338 143.635 82.9599 143.85C84.0228 143.958 84.8575 144.063 85.4234 144.141C85.706 144.179 85.922 144.21 86.0663 144.232C86.1381 144.243 86.192 144.253 86.2277 144.259C86.2455 144.261 86.2591 144.264 86.2675 144.265C86.2718 144.266 86.2773 144.266 86.2773 144.266L86.2789 144.267L87.7486 144.514L87.1783 143.152L87.1773 143.15C87.1763 143.148 87.1741 143.143 87.1722 143.139C87.1681 143.129 87.1618 143.114 87.1536 143.093C87.1369 143.053 87.1119 142.99 87.079 142.908C87.0131 142.744 86.9153 142.498 86.7916 142.175C86.5437 141.528 86.1895 140.57 85.7671 139.335C84.922 136.865 83.8038 133.289 82.7165 128.875C80.5415 120.043 78.4951 107.876 78.9936 94.5129C79.9896 67.8236 91.127 36.3599 131.813 17.0865Z" stroke="#6BA7A4" stroke-width="16"/>
+</svg>
+</div>
+<h2 class="section-title accent">
+<div class="gallery-title-wrapper">
+ГАЛЕРЕЯ НАШИХ РАБОТ
+<div class="gallery-deco-icon">
+<svg width="31" height="30" viewBox="0 0 31 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.15689 29.4269C3.45663 27.7771 -6.17629 8.35875 5.53527 2.06188C17.2468 -4.23502 16.646 5.89862 16.646 5.89862C16.646 5.89862 27.3534 -2.23063 29.8546 4.02268C35.0216 17.1201 14.8572 31.0766 9.15689 29.4269Z" fill="#E98C6E"/>
+</svg>
+</div>
+</div>
+</h2>
+<div class="gallery-grid">
+<div class="gallery-item"><img src="c:\Users\User\Desktop\veb_project\Rectangle big1.png" alt=""/></div>
+<div class="gallery-item"><img src="c:\Users\User\Desktop\veb_project\Rectangle 53.png" alt=""/></div>
+<div class="gallery-item"><img src="c:\Users\User\Desktop\veb_project\Rectangle 51.png" alt=""/></div>
+<div class="gallery-item"><img src="c:\Users\User\Desktop\veb_project\Rectangle 49.png" alt=""/></div>
+<div class="gallery-item"><img src="c:\Users\User\Desktop\veb_project\Rectangle 50.png" alt=""/></div>
+<div class="gallery-item"><img src="c:\Users\User\Desktop\veb_project\Rectangle 63.png" alt=""/></div>
+<div class="gallery-item"><img src="c:\Users\User\Desktop\veb_project\Rectangle 64.png" alt=""/></div>
+<div class="gallery-item"><img src="c:\Users\User\Desktop\veb_project\Rectangle big 2.png" alt=""/></div>
+<div class="gallery-item"><img src="c:\Users\User\Desktop\veb_project\Rectangle 66.png" alt=""/></div>
+<div class="gallery-item"><img src="c:\Users\User\Desktop\veb_project\Rectangle 65.png" alt=""/></div>
+</div>
+</section>
+<section class="materials" id="materials">
+<h2 class="section-title accent">МАТЕРИАЛЫ И УХОД</h2>
+<div class="materials-grid">
+<div class="material-card image-card"><img src="c:\Users\User\Desktop\veb_project\Rectangle bed.png" alt=""/></div>
+<div class="material-card">
+<div class="material-icon"><img src="c:\Users\User\Desktop\veb_project\Vector star.png" alt="описание" width="40" height="40" /></div>
+<h3 class="material-title">МАССИВ БЕРЕЗЫ</h3>
+<p class="material-label">Прочность:</p><p class="material-value">Высокая</p>
+<p class="material-label">Уход:</p><p class="material-desc">Протирать влажной тканью, избегать прямых солнечных лучей</p>
+<p class="material-label">Экологичность:</p><p class="material-desc">Экологически чистый материал</p>
+</div>
+<div class="material-card">
+<div class="material-icon"><img src="c:\Users\User\Desktop\veb_project\Heart_4 2.png" alt="описание" width="40" height="40" /></div>
+<h3 class="material-title">МДФ С ПОКРЫТИЕМ</h3>
+<p class="material-label">Прочность:</p><p class="material-value">Средняя</p>
+<p class="material-label">Уход:</p><p class="material-desc">Легко моется, устойчив к царапинам и другим механическим повреждениям</p>
+<p class="material-label">Экологичность:</p><p class="material-desc">Безопасен для детей, сертифицирован</p>
+</div>
+<div class="material-card">
+<div class="material-icon"><img src="c:\Users\User\Desktop\veb_project\Vector.png" alt="описание" width="40" height="40" /></div>
+<h3 class="material-title">ЛДСП КЛАССА E1</h3>
+<p class="material-label">Прочность:</p><p class="material-value">Высокая</p>
+<p class="material-label">Уход:</p><p class="material-desc">Неприхотлив в уходе</p>
+<p class="material-label">Экологичность:</p><p class="material-desc">Экологически чистый материал</p>
+</div>
+<div class="material-card">
+<div class="material-icon"><img src="c:\Users\User\Desktop\veb_project\Vector_ crown.png" alt="описание" width="50" height="50" /></div>
+<h3 class="material-title">КАУЧУКОВАЯ КРАСКА</h3>
+<p class="material-label">Прочность:</p><p class="material-value">Высокая</p>
+<p class="material-label">Уход:</p><p class="material-desc">Неприхотлив в уходе, моется щёткой</p>
+<p class="material-label">Экологичность:</p><p class="material-desc">Безопасен для детей</p>
+</div>
+<div class="material-card image-card"><img src="c:\Users\User\Desktop\veb_project\Rectangle tumb.png" alt=""/></div>
+</div>
+</section>
+<svg class="wave" viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" style="background:var(--cream)">
+<path d="M0,36 C360,72 1080,0 1440,36 L1440,72 L0,72 Z" fill="#D4E1E5"/>
+</svg>
+<section class="delivery">
+<h2 class="section-title dark">ДОСТАВКА И ОПЛАТА</h2>
+<div class="delivery-inner">
+<div class="delivery-info">
+<div class="delivery-block">
+<div class="delivery-block-title">
+<div class="delivery-icon">
+<svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+</div>
+ДОСТАВКА
+</div>
+<p class="delivery-text">Бесплатная доставка по городу при заказе от 30 000 ₽<br>Профессиональная сборка мебели в подарок<br>Срок доставки: 3–5 рабочих дней</p>
+</div>
+<div class="delivery-block">
+<div class="delivery-block-title">
+<div class="delivery-icon">
+<svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+</div>
+ОПЛАТА
+</div>
+<p class="delivery-text">Наличными при получении<br>Банковской картой курьеру<br>Скидка 5% при полной предоплате</p>
+</div>
+</div>
+<div class="delivery-image">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.3729496889657!2d37.61556031599649!3d55.74950798055297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a50b315e573%3A0xa886bf5a3d9b2e68!2z0JzQvtGB0LrQvtCy0YHQutC40Lkg0JrRgNC10LzQu9GM!5e0!3m2!1sru!2sru!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+</div>
+</div>
+</section>
+<svg class="wave" viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" style="background:#D4E1E5">
+<path d="M0,36 C360,0 1080,72 1440,36 L1440,72 L0,72 Z" fill="#FFF4E2"/>
+</svg>
+<section class="form-section" id="form">
+<div class="form-wrapper">
+<h2 class="form-title">ОСТАВЬТЕ ЗАЯВКУ</h2>
+<form id="contactForm">
+<div class="form-group">
+<label class="form-label">Ваше имя</label>
+<input type="text" class="form-input" id="firstName" required pattern="[A-Za-zА-Яа-яЁё\s]+" />
+</div>
+<div class="form-group">
+<label class="form-label">Ваша фамилия</label>
+<input type="text" class="form-input" id="lastName" required pattern="[A-Za-zА-Яа-яЁё\s]+" />
+</div>
+<div class="form-group">
+<label class="form-label">Тема вашего вопроса</label>
+<div class="custom-select" id="topicSelect">
+<div class="custom-select-trigger" onclick="toggleSelect()">Выбрать</div>
+<div class="custom-select-options">
+<div class="custom-select-option" onclick="selectOption('Сделать индивидуальный заказ')">Сделать индивидуальный заказ</div>
+<div class="custom-select-option" onclick="selectOption('Акции и скидки')">Акции и скидки</div>
+<div class="custom-select-option" onclick="selectOption('Ошибка в заказе или претензия')">Ошибка в заказе или претензия</div>
+</div>
+<input type="hidden" id="selectedTopic" required />
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">Комментарий</label>
+<textarea class="form-textarea"></textarea>
+</div>
+<div class="form-checkbox">
+<input type="checkbox" id="agree" required />
+<label for="agree">Нажимая кнопку, вы соглашаетесь с <span onclick="showError404()" style="color: var(--teal); text-decoration: underline; cursor: pointer;">политикой обработки данных</span>.</label>
+</div>
+<button type="submit" class="form-submit">Отправить</button>
+</form>
+</div>
+</section>
+<footer id="contacts">
+<div class="footer-logo-wrapper">
+<img src="c:\Users\User\Desktop\veb_project\logo big.png" alt="ЛУНАТОП" class="footer-logo-image" />
+</div>
+<div class="footer-content">
+<div class="footer-top">
+<div class="footer-col">
+<h4>Каталог</h4>
+<a href="#catalog">Все товары</a>
+<a href="#catalog">Для школьников</a>
+<a href="#catalog">Кровати</a>
+<a href="#catalog">Шкафы и стеллажи</a>
+</div>
+<div class="footer-col">
+<h4>Информация</h4>
+<a href="#custom">Индивидуальный заказ</a>
+<a href="#materials">Материалы</a>
+<a href="#form">Отправить заявку</a>
+</div>
+<div class="footer-col">
+<h4>Контакты</h4>
+<p>+7 (999) 123-45-67</p>
+<p>info@lunatop.ru</p>
+<p>г. Москва, ул. Детская, 123</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 ЛУНАТОП. Все права защищены.</p>
+</div>
+</div>
+</footer>
+<!-- Модальное окно галереи товаров (только для desktop) -->
+<div class="modal-overlay" id="productGalleryOverlay" onclick="closeProductGallery()"></div>
+<div class="product-gallery-modal" id="productGalleryModal">
+<div class="product-gallery-image">
+<img id="productGalleryImage" src="c:\Users\User\Desktop\veb_project\image 43.png" alt=""/>
+</div>
+<div class="product-gallery-nav">
+<button class="product-gallery-btn" onclick="prevProductImage()">←</button>
+<span class="product-gallery-counter" id="productGalleryCounter">1 / 3</span>
+<button class="product-gallery-btn" onclick="nextProductImage()">→</button>
+</div>
+</div>
+<!-- Модальное окно успеха -->
+<div class="modal-overlay" id="successOverlay" onclick="closeSuccessModal()"></div>
+<div class="success-modal" id="successModal">
+<button class="success-modal-close" onclick="closeSuccessModal()">×</button>
+<h2 class="success-modal-title">УСПЕШНО ОТПРАВЛЕНО</h2>
+<p class="success-modal-text">Ваша заявка уже у нас в обработке!</p>
+</div>
+<!-- Модальное окно ошибки 404 -->
+<div class="modal-overlay" id="errorOverlay" onclick="closeError404()"></div>
+<div class="error-modal" id="errorModal">
+<button class="error-modal-close" onclick="closeError404()">×</button>
+<h2 class="error-modal-title">ОШИБКА 404</h2>
+</div>
+<!-- Корзина сбоку -->
+<div class="modal-overlay" id="cartOverlay" onclick="toggleCartSidebar()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+<div class="cart-sidebar-header">
+<button class="cart-sidebar-close" onclick="toggleCartSidebar()">×</button>
+<h2 class="cart-sidebar-title">ВАШ ЗАКАЗ</h2>
+</div>
+<div class="cart-empty" id="cartEmpty">
+<svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D4E1E5" stroke-width="1">
+<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+</svg>
+<p class="cart-empty-text">Корзина пуста. Добавьте в корзину хотя бы один товар</p>
+</div>
+<div id="cartItems"></div>
+<div class="cart-total" id="cartTotal" style="display: none;">
+<div class="cart-total-label">Итого:</div>
+<div class="cart-total-price" id="cartTotalPrice">0 ₽</div>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
